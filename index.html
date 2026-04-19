@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f0f0f0; }
+        .clock { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); text-align: center; }
+        .time-zone { margin: 10px 0; }
+        .time { font-size: 2em; }
+    </style>
+</head>
+<body>
+    <div class="clock">
+        <h1>Digital Clock</h1>
+        <div class="time-zone">UTC</div>
+        <div class="time" id="utc-time"></div>
+        <div class="time-zone">EST (UTC-5)</div>
+        <div class="time" id="est-time"></div>
+        <div class="time-zone">CET (UTC+1)</div>
+        <div class="time" id="cet-time"></div>
+        <div class="time-zone">IST (UTC+5:30)</div>
+        <div class="time" id="ist-time"></div>
+    </div>
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('utc-time').textContent = now.toUTCString().slice(17, 25);
+            document.getElementById('est-time').textContent = new Date(now.getTime() - (5 * 60 * 60 * 1000)).toLocaleTimeString();
+            document.getElementById('cet-time').textContent = new Date(now.getTime() + (1 * 60 * 60 * 1000)).toLocaleTimeString();
+            document.getElementById('ist-time').textContent = new Date(now.getTime() + (5.5 * 60 * 60 * 1000)).toLocaleTimeString();
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>
